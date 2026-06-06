@@ -1,0 +1,22 @@
+pipeline{
+    stages {
+
+        stage('Initilize project'){
+            steps{
+                sh 'npm init -y'
+            }
+        }
+        stage('Install Dependency'){
+            steps{
+                sh 'npm install'
+            }
+        }
+        stage('Docker Image built'){
+            steps{
+                sh 'docker build -t demo .'
+            }
+        }
+
+
+    }
+}
